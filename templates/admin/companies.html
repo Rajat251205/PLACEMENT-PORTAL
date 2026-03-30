@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Companies{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="fw-bold mb-0">Companies</h4>
+  <form class="d-flex gap-2" method="GET">
+    <input type="text" name="q" value="{{ q }}" class="form-control form-control-sm" placeholder="Search...">
+    <button class="btn btn-sm btn-dark">Search</button>
+    {% if q %}<a href="{{ url_for('admin_companies') }}" class="btn btn-sm btn-outline-secondary">Clear</a>{% endif %}
+  </form>
+</div>
+
+<div class="card">
+  <table class="table table-hover mb-0">
+    <thead class="table-light">
+      <tr><th>Company</th><th>Industry</th><th>Status</th><th>Blacklisted</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+    {% for c in companies %}
+    <tr>
+      <td>{{ c.company_name }}<br><small class="text-muted">{{ c.user.email }}</small></td>
+      <td>{{ c.industry or '—' }}</td>
+      <td><span class="badge bg-{% if c.approval_status=='approved' %}success{% elif c.approval_status=='rejected' %}danger{% else %}warning text-dark{% endif %}">{{ c.approval_status }}</span></td>
+      <td>{% if c.is_blacklisted %}<span class="badge bg-danger">Yes</span>{% else %}No{% endif %}</td>
+      <td class="d-flex gap-1 flex-wrap">
+        {% if c.approval_status == 'pending' %}
+          <a href="{{ url_for('company_action', id=c.id, action='approve') }}" class="btn btn-sm btn-success">Approve</a>
+          <a href="{{ url_for('company_action', id=c.id, action='reject') }}" class="btn btn-sm btn-danger">Reject</a>
+        {% endif %}
+        <a href="{{ url_for('company_action', id=c.id, action='blacklist') }}" class="btn btn-sm btn-outline-dark">
+          {% if c.is_blacklisted %}Unblacklist{% else %}Blacklist{% endif %}
+        </a>
+        <a href="{{ url_for('company_action', id=c.id, action='delete') }}" class="btn btn-sm btn-outline-danger"
+           onclick="return confirm('Delete this company?')">Delete</a>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5" class="text-center text-muted py-4">No companies found.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

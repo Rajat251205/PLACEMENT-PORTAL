@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Applications — {{ drive.title }}{% endblock %}
+{% block content %}
+<div class="mb-3">
+  <a href="{{ url_for('company_dashboard') }}" class="text-muted small">← Back</a>
+</div>
+<h4 class="fw-bold mb-1">{{ drive.title }}</h4>
+<p class="text-muted small mb-4">{{ drive.applications | length }} application(s)</p>
+
+<div class="card">
+  <table class="table table-hover mb-0">
+    <thead class="table-light">
+      <tr><th>Student</th><th>Dept / CGPA</th><th>Applied On</th><th>Resume</th><th>Status & Remarks</th></tr>
+    </thead>
+    <tbody>
+    {% for a in drive.applications %}
+    <tr>
+      <td>{{ a.student.full_name }}<br><small class="text-muted">{{ a.student.roll_number }}</small></td>
+      <td>{{ a.student.department or '—' }} / {{ a.student.cgpa or '—' }}</td>
+      <td>{{ a.applied_at.strftime('%Y-%m-%d') if a.applied_at else '—' }}</td>
+      <td>
+        {% if a.student.resume_path %}
+          <a href="{{ url_for('static', filename='uploads/' + a.student.resume_path) }}" target="_blank" class="btn btn-sm btn-outline-secondary">View</a>
+        {% else %}—{% endif %}
+      </td>
+      <td>
+        <form method="POST" action="{{ url_for('update_application', id=a.id) }}" class="d-flex gap-2 align-items-center">
+          <select name="status" class="form-select form-select-sm" style="width:130px">
+            {% for st in ['Applied','Shortlisted','Selected','Rejected'] %}
+              <option value="{{ st }}" {% if a.status==st %}selected{% endif %}>{{ st }}</option>
+            {% endfor %}
+          </select>
+          <input type="text" name="remarks" value="{{ a.remarks or '' }}" class="form-control form-control-sm" placeholder="Remarks" style="width:140px">
+          <button class="btn btn-sm btn-dark">Save</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5" class="text-center text-muted py-4">No applications yet.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

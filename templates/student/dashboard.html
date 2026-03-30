@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard{% endblock %}
+{% block content %}
+<h4 class="fw-bold mb-4">Welcome, {{ student.full_name }}</h4>
+
+{% if student.is_blacklisted %}
+<div class="alert alert-danger">Your account is blacklisted. You cannot apply for drives.</div>
+{% endif %}
+
+<div class="row g-4">
+  <!-- Open Drives -->
+  <div class="col-md-7">
+    <h5 class="fw-bold mb-3">Open Placement Drives</h5>
+    {% for d in open_drives %}
+    <div class="card mb-3">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <h6 class="fw-bold mb-1">{{ d.title }}</h6>
+            <small class="text-muted">{{ d.company.company_name }}</small>
+          </div>
+          <span class="badge bg-success">Open</span>
+        </div>
+        <div class="mt-2 d-flex gap-3 text-muted small">
+          {% if d.location %}<span>📍 {{ d.location }}</span>{% endif %}
+          {% if d.salary %}<span>💰 {{ d.salary }}</span>{% endif %}
+          {% if d.deadline %}<span>📅 {{ d.deadline }}</span>{% endif %}
+        </div>
+        <div class="mt-3 d-flex gap-2">
+          <a href="{{ url_for('view_drive', id=d.id) }}" class="btn btn-sm btn-outline-dark">Details</a>
+          {% if not student.is_blacklisted %}
+          <form method="POST" action="{{ url_for('apply', id=d.id) }}" style="display:inline">
+            <button class="btn btn-sm btn-dark" onclick="return confirm('Apply?')">Apply</button>
+          </form>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% else %}
+    <p class="text-muted">No open drives right now.</p>
+    {% endfor %}
+  </div>
+
+  <!-- My Applications -->
+  <div class="col-md-5">
+    <h5 class="fw-bold mb-3">My Applications</h5>
+    {% for a in student.applications | sort(attribute='applied_at', reverse=True) %}
+    <div class="card mb-2">
+      <div class="card-body py-2 px-3">
+        <div class="d-flex justify-content-between">
+          <span class="fw-semibold small">{{ a.drive.title }}</span>
+          <span class="badge bg-{% if a.status=='Selected' %}success{% elif a.status=='Rejected' %}danger{% elif a.status=='Shortlisted' %}info{% else %}secondary{% endif %}">{{ a.status }}</span>
+        </div>
+        <small class="text-muted">{{ a.drive.company.company_name }}</small>
+      </div>
+    </div>
+    {% else %}
+    <p class="text-muted">No applications yet.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

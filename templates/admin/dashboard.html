@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h4 class="fw-bold mb-4">Admin Dashboard</h4>
+
+<!-- Stats -->
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="card text-center p-3"><div class="fs-2 fw-bold">{{ students }}</div><div class="text-muted">Students</div></div></div>
+  <div class="col-md-3"><div class="card text-center p-3"><div class="fs-2 fw-bold">{{ companies }}</div><div class="text-muted">Companies</div></div></div>
+  <div class="col-md-3"><div class="card text-center p-3"><div class="fs-2 fw-bold">{{ drives }}</div><div class="text-muted">Drives</div></div></div>
+  <div class="col-md-3"><div class="card text-center p-3"><div class="fs-2 fw-bold">{{ applications }}</div><div class="text-muted">Applications</div></div></div>
+</div>
+
+<!-- Pending companies -->
+{% if pending_cos %}
+<div class="card mb-4">
+  <div class="card-header fw-bold">⏳ Pending Company Approvals</div>
+  <ul class="list-group list-group-flush">
+    {% for c in pending_cos %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+      <span>{{ c.company_name }} <small class="text-muted">{{ c.user.email }}</small></span>
+      <div class="d-flex gap-2">
+        <a href="{{ url_for('company_action', id=c.id, action='approve') }}" class="btn btn-sm btn-success">Approve</a>
+        <a href="{{ url_for('company_action', id=c.id, action='reject') }}" class="btn btn-sm btn-danger">Reject</a>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+<!-- Pending drives -->
+{% if pending_drives %}
+<div class="card">
+  <div class="card-header fw-bold">⏳ Pending Drive Approvals</div>
+  <ul class="list-group list-group-flush">
+    {% for d in pending_drives %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+      <span>{{ d.title }} <small class="text-muted">— {{ d.company.company_name }}</small></span>
+      <div class="d-flex gap-2">
+        <a href="{{ url_for('drive_action', id=d.id, action='approve') }}" class="btn btn-sm btn-success">Approve</a>
+        <a href="{{ url_for('drive_action', id=d.id, action='reject') }}" class="btn btn-sm btn-danger">Reject</a>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+{% endblock %}

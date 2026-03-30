@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Company Profile{% endblock %}
+{% block content %}
+<h4 class="fw-bold mb-4">Company Profile</h4>
+<div class="card p-4" style="max-width:500px">
+  <form method="POST">
+    <div class="mb-3">
+      <label class="form-label">Company Name (read-only)</label>
+      <input class="form-control" value="{{ company.company_name }}" disabled>
+    </div>
+    <div class="mb-3"><label class="form-label">HR Contact</label><input type="text" name="hr_contact" class="form-control" value="{{ company.hr_contact or '' }}"></div>
+    <div class="mb-3"><label class="form-label">Website</label><input type="url" name="website" class="form-control" value="{{ company.website or '' }}"></div>
+    <div class="mb-3"><label class="form-label">Industry</label><input type="text" name="industry" class="form-control" value="{{ company.industry or '' }}"></div>
+    <div class="mb-3"><label class="form-label">Description</label><textarea name="description" class="form-control" rows="4">{{ company.description or '' }}</textarea></div>
+    <button class="btn btn-dark">Save</button>
+  </form>
+</div>
+{% endblock %}

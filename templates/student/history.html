@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Application History{% endblock %}
+{% block content %}
+<h4 class="fw-bold mb-4">Application History</h4>
+<div class="card">
+  <table class="table table-hover mb-0">
+    <thead class="table-light">
+      <tr><th>#</th><th>Company</th><th>Job Title</th><th>Location</th><th>Applied On</th><th>Status</th><th>Remarks</th></tr>
+    </thead>
+    <tbody>
+    {% for a in history %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td>{{ a.drive.company.company_name }}</td>
+      <td>{{ a.drive.title }}</td>
+      <td>{{ a.drive.location or '—' }}</td>
+      <td>{{ a.applied_at.strftime('%Y-%m-%d') if a.applied_at else '—' }}</td>
+      <td><span class="badge bg-{% if a.status=='Selected' %}success{% elif a.status=='Rejected' %}danger{% elif a.status=='Shortlisted' %}info{% else %}secondary{% endif %}">{{ a.status }}</span></td>
+      <td>{{ a.remarks or '—' }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7" class="text-center text-muted py-4">No applications yet.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

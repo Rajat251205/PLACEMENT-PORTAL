@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Students{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="fw-bold mb-0">Students</h4>
+  <form class="d-flex gap-2" method="GET">
+    <input type="text" name="q" value="{{ q }}" class="form-control form-control-sm" placeholder="Search name / roll no...">
+    <button class="btn btn-sm btn-dark">Search</button>
+    {% if q %}<a href="{{ url_for('admin_students') }}" class="btn btn-sm btn-outline-secondary">Clear</a>{% endif %}
+  </form>
+</div>
+
+<div class="card">
+  <table class="table table-hover mb-0">
+    <thead class="table-light">
+      <tr><th>Name</th><th>Roll No.</th><th>Dept / Year</th><th>CGPA</th><th>Status</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+    {% for s in students %}
+    <tr>
+      <td>{{ s.full_name }}<br><small class="text-muted">{{ s.user.email }}</small></td>
+      <td>{{ s.roll_number or '—' }}</td>
+      <td>{{ s.department or '—' }} / Y{{ s.year or '—' }}</td>
+      <td>{{ s.cgpa or '—' }}</td>
+      <td>{% if s.is_blacklisted %}<span class="badge bg-danger">Blacklisted</span>{% else %}<span class="badge bg-success">Active</span>{% endif %}</td>
+      <td class="d-flex gap-1">
+        <a href="{{ url_for('student_action', id=s.id, action='blacklist') }}" class="btn btn-sm btn-outline-dark">
+          {% if s.is_blacklisted %}Unblacklist{% else %}Blacklist{% endif %}
+        </a>
+        <a href="{{ url_for('student_action', id=s.id, action='delete') }}" class="btn btn-sm btn-outline-danger"
+           onclick="return confirm('Delete student?')">Delete</a>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6" class="text-center text-muted py-4">No students found.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

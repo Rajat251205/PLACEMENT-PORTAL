@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}My Profile{% endblock %}
+{% block content %}
+<h4 class="fw-bold mb-4">My Profile</h4>
+<div class="card p-4" style="max-width:500px">
+  <form method="POST" enctype="multipart/form-data">
+    <div class="row g-2 mb-2">
+      <div class="col"><label class="form-label">Full Name</label><input type="text" name="full_name" class="form-control" value="{{ student.full_name }}" required></div>
+      <div class="col"><label class="form-label">Phone</label><input type="text" name="phone" class="form-control" value="{{ student.phone or '' }}"></div>
+    </div>
+    <div class="row g-2 mb-2">
+      <div class="col"><label class="form-label">Department</label><input type="text" name="department" class="form-control" value="{{ student.department or '' }}"></div>
+      <div class="col"><label class="form-label">Year</label>
+        <select name="year" class="form-select">
+          {% for y in [1,2,3,4] %}<option value="{{ y }}" {% if student.year==y %}selected{% endif %}>Year {{ y }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col"><label class="form-label">CGPA</label><input type="number" name="cgpa" step="0.01" min="0" max="10" class="form-control" value="{{ student.cgpa or '' }}"></div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Resume (PDF/DOC)</label>
+      {% if student.resume_path %}
+        <div class="mb-1"><a href="{{ url_for('static', filename='uploads/' + student.resume_path) }}" target="_blank" class="small">📎 Current resume</a></div>
+      {% endif %}
+      <input type="file" name="resume" class="form-control" accept=".pdf,.doc,.docx">
+    </div>
+    <button class="btn btn-dark">Save</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if drive else 'New' }} Drive{% endblock %}
+{% block content %}
+<h4 class="fw-bold mb-4">{{ 'Edit' if drive else 'New' }} Drive</h4>
+<div class="card p-4" style="max-width:600px">
+  <form method="POST">
+    <div class="mb-3">
+      <label class="form-label">Job Title</label>
+      <input type="text" name="title" class="form-control" value="{{ drive.title if drive else '' }}" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Job Description</label>
+      <textarea name="description" class="form-control" rows="4">{{ drive.description if drive else '' }}</textarea>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Eligibility</label>
+      <textarea name="eligibility" class="form-control" rows="3">{{ drive.eligibility if drive else '' }}</textarea>
+    </div>
+    <div class="row g-3 mb-3">
+      <div class="col">
+        <label class="form-label">Salary</label>
+        <input type="text" name="salary" class="form-control" value="{{ drive.salary if drive else '' }}" placeholder="e.g. 6 LPA">
+      </div>
+      <div class="col">
+        <label class="form-label">Location</label>
+        <input type="text" name="location" class="form-control" value="{{ drive.location if drive else '' }}">
+      </div>
+      <div class="col">
+        <label class="form-label">Deadline</label>
+        <input type="date" name="deadline" class="form-control" value="{{ drive.deadline if drive else '' }}">
+      </div>
+    </div>
+    <div class="d-flex gap-2">
+      <button class="btn btn-dark">Save</button>
+      <a href="{{ url_for('company_dashboard') }}" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

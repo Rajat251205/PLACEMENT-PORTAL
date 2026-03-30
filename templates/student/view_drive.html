@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ drive.title }}{% endblock %}
+{% block content %}
+<a href="{{ url_for('student_dashboard') }}" class="text-muted small">← Back</a>
+<div class="row mt-3">
+  <div class="col-md-8">
+    <div class="card p-4">
+      <small class="text-muted fw-bold text-uppercase">{{ drive.company.company_name }}</small>
+      <h3 class="fw-bold mt-1 mb-3">{{ drive.title }}</h3>
+      <div class="d-flex gap-3 text-muted small mb-4">
+        {% if drive.location %}<span>📍 {{ drive.location }}</span>{% endif %}
+        {% if drive.salary %}<span>💰 {{ drive.salary }}</span>{% endif %}
+        {% if drive.deadline %}<span>📅 Deadline: {{ drive.deadline }}</span>{% endif %}
+      </div>
+      {% if drive.description %}
+        <h6 class="fw-bold">Job Description</h6>
+        <p style="white-space:pre-line">{{ drive.description }}</p>
+      {% endif %}
+      {% if drive.eligibility %}
+        <h6 class="fw-bold mt-3">Eligibility</h6>
+        <p style="white-space:pre-line">{{ drive.eligibility }}</p>
+      {% endif %}
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-4">
+      <h6 class="fw-bold">{{ drive.company.company_name }}</h6>
+      {% if drive.company.description %}<p class="small text-muted">{{ drive.company.description[:200] }}</p>{% endif %}
+      {% if drive.company.website %}<a href="{{ drive.company.website }}" class="small" target="_blank">{{ drive.company.website }}</a>{% endif %}
+      <hr>
+      {% if already_applied %}
+        <div class="alert alert-info py-2 mb-0 small">✅ Already applied</div>
+      {% else %}
+        <form method="POST" action="{{ url_for('apply', id=drive.id) }}">
+          <button class="btn btn-dark w-100" onclick="return confirm('Apply?')">Apply Now</button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
